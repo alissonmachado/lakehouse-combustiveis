@@ -131,21 +131,19 @@ credenciais e confere se os notebooks do bundle existem.
 
 Após a CI passar em um push na branch `main`, o CD
 valida e publica o bundle no destino `dev`. A publicação atualiza o job
-sem executar a carga. Para ativar o CD no repositório do GitHub, crie
-o ambiente `dev` em **Settings → Environments** e restrinja-o à branch
-`main`. Configure nesse ambiente os seguintes valores.
+sem executar a carga. Em **Settings ? Environments**, restrinja o ambiente
+`dev` ? branch `main`. Cadastre os dois segredos no reposit?rio em
+**Settings ? Secrets and variables ? Actions ? New repository secret**.
 
-| Tipo | Nome | Valor |
-|---|---|---|
-| Variável | `DATABRICKS_HOST` | URL do workspace com https |
-| Variável | `DATABRICKS_CLIENT_ID` | ID do aplicativo da entidade de serviço |
-| Segredo | `DATABRICKS_CLIENT_SECRET` | Segredo OAuth da entidade de serviço |
+| Segredo | Valor |
+|---|---|
+| `DATABRICKS_HOST` | URL base do workspace com https, sem caminho ou par?metros |
+| `DATABRICKS_TOKEN` | Token de acesso pessoal (PAT) do Databricks |
 
-Conceda à entidade acesso ao workspace e permissão para criar jobs e gravar
-os arquivos do bundle. Para executar o pipeline, a identidade do job também
-precisa de compute serverless e permissões no Unity Catalog para criar
-schemas, tabelas e volumes e ler e gravar os dados. O deploy pessoal e o
-da entidade de serviço podem criar jobs separados no modo de desenvolvimento.
+O deploy usa as permiss?es do titular do token para criar jobs e gravar os
+arquivos do bundle. Para executar a carga, a identidade do job precisa de
+compute serverless e permiss?es no Unity Catalog para criar schemas,
+tabelas e volumes e ler e gravar dados.
 
 ## Estrutura
 
