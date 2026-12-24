@@ -113,6 +113,37 @@ WHERE produto = 'GASOLINA'
 ORDER BY preco_medio DESC;
 ```
 
+## Resultados
+
+Carga do 1º semestre de 2026, com coletas de 01/01 a 30/06:
+
+| Indicador | Valor |
+|---|---:|
+| Linhas lidas | 422.412 |
+| Linhas rejeitadas | 0 |
+| Linhas válidas | 422.412 |
+| Postos | 7.963 |
+| Tempo do job | 1min36s |
+
+### Onde a gasolina estava mais cara em junho de 2026
+
+| UF | Preço médio (R$/litro) | Coletas |
+|---|---:|---:|
+| RR | 7,68 | 75 |
+| AC | 7,46 | 48 |
+| RO | 7,36 | 266 |
+| … | … | … |
+| DF | 6,46 | 214 |
+| RS | 6,44 | 1.517 |
+| MG | 6,36 | 2.232 |
+
+A diferença entre Roraima e Minas Gerais era de **R$ 1,31 por litro
+(20,7%)**. Os três maiores preços são da região Norte, mas o Amapá ficou entre
+os cinco menores.
+
+Os valores são médias simples de 20.390 coletas de gasolina comum. RR, AC e AP
+têm menos de 100 coletas cada, então suas médias são menos precisas.
+
 ## Testes
 
 Os testes cobrem conversões, regras Q1 a Q5, colunas obrigatórias e formato do
