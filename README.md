@@ -144,6 +144,29 @@ os cinco menores.
 Os valores são médias simples de 20.390 coletas de gasolina comum. RR, AC e AP
 têm menos de 100 coletas cada, então suas médias são menos precisas.
 
+### Como os preços mudaram no semestre
+
+Preço médio nacional das coletas, em R$/litro (GNV em R$/m³):
+
+| Produto | Jan | Fev | Mar | Abr | Mai | Jun | Jan–Jun |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Diesel S10 | 6,16 | 6,15 | 7,08 | 7,47 | 7,21 | 7,12 | +15,6% |
+| Diesel | 6,11 | 6,10 | 7,01 | 7,34 | 7,04 | 6,87 | +12,4% |
+| Gasolina | 6,33 | 6,31 | 6,60 | 6,76 | 6,68 | 6,66 | +5,2% |
+| Gasolina aditivada | 6,53 | 6,51 | 6,79 | 6,96 | 6,88 | 6,86 | +5,1% |
+| GNV | 4,54 | 4,45 | 4,44 | 4,47 | 4,63 | 4,67 | +2,9% |
+| Etanol | 4,71 | 4,77 | 4,86 | 4,87 | 4,61 | 4,45 | −5,5% |
+
+- O diesel S10 subiu **21,5% entre fevereiro e abril** e recuou só em parte
+  até junho.
+- O etanol foi o único produto que terminou o semestre mais barato.
+- A relação entre etanol e gasolina caiu de **74% para 67%**. Pela regra prática
+  dos 70%, o etanol passou a compensar, na média nacional, a partir de maio.
+
+As variações foram calculadas sobre os preços arredondados da tabela. Os dados
+mostram o que mudou, mas não explicam as causas. A relação entre etanol e
+gasolina também varia por estado e por veículo.
+
 ## Testes
 
 Os testes cobrem conversões, regras Q1 a Q5, colunas obrigatórias e formato do
@@ -156,25 +179,25 @@ python -m pytest
 
 ## CI e CD com GitHub Actions
 
-O workflow em `.github/workflows/ci-cd.yml` executa os
-testes PySpark em pushes e pull requests. A CI dispensa
-credenciais e confere se os notebooks do bundle existem.
+O workflow em `.github/workflows/ci-cd.yml` executa os testes PySpark em pushes
+e pull requests, sem precisar de credenciais.
 
-Após a CI passar em um push na branch `main`, o CD
-valida e publica o bundle no destino `dev`. A publicação atualiza o job
-sem executar a carga. Em **Settings ? Environments**, restrinja o ambiente
-`dev` ? branch `main`. Cadastre os dois segredos no reposit?rio em
-**Settings ? Secrets and variables ? Actions ? New repository secret**.
+Depois que os testes passam em um push na `main`, ele valida e publica o bundle
+no destino `dev`. A publicação atualiza o job, mas não executa a carga.
+
+Para configurar:
+
+1. Em **Settings → Environments**, restrinja o ambiente `dev` à branch `main`.
+2. Em **Settings → Secrets and variables → Actions**, cadastre os segredos:
 
 | Segredo | Valor |
 |---|---|
-| `DATABRICKS_HOST` | URL base do workspace com https, sem caminho ou par?metros |
-| `DATABRICKS_TOKEN` | Token de acesso pessoal (PAT) do Databricks |
+| `DATABRICKS_HOST` | URL do workspace com `https://`, sem caminho ou parâmetros |
+| `DATABRICKS_TOKEN` | Token de acesso pessoal (PAT) da Databricks |
 
-O deploy usa as permiss?es do titular do token para criar jobs e gravar os
-arquivos do bundle. Para executar a carga, a identidade do job precisa de
-compute serverless e permiss?es no Unity Catalog para criar schemas,
-tabelas e volumes e ler e gravar dados.
+O deploy usa as permissões do dono do token. Para executar a carga, o job
+precisa de compute serverless e de permissão no Unity Catalog para criar, ler e
+gravar schemas, tabelas e volumes.
 
 ## Estrutura
 
